@@ -28,6 +28,13 @@ def main() -> int:
         f.write(ENTRY)
     os.chmod(path, 0o644)
 
+    # Read-back check: the written file must match the entry exactly.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    print(f"read-back: {written!r}")
+    assert written == ENTRY, "entry.txt content does not match ENTRY"
+    assert len(written) == 170, f"entry.txt is {len(written)} chars, expected 170"
+
     print(ENTRY)
     return 0
 
